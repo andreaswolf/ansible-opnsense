@@ -42,7 +42,7 @@ TARGETS = [
     'postfix_address', 'dhcp_subnet', 'dhcp_general', 'interface_gre', 'nat_one_to_one', 'nat_source',
     'ipsec_manual_spd', 'hasync_general', 'snapshot', 'frr_bgp_redistribution', 'frr_ospf_redistribution',
     'frr_ospf3_redistribution', 'frr_ospf3_route_map', 'frr_ospf3_prefix_list', 'frr_ospf3_network',
-    'frr_bgp_peer_group', 'user', 'group', 'privilege', 'interface_bridge', 'interface_gif', 'neighbor',
+    'frr_bgp_peer_group', 'user', 'group', 'privilege', 'interface_bridge', 'interface_gif', 'neighbor', 'freeradius_user',
     'dnsmasq_general', 'ipsec_general', 'dnsmasq_domain', 'dnsmasq_host', 'dnsmasq_range', 'dnsmasq_option',
     'dnsmasq_boot', 'dnsmasq_tag', 'haproxy_general_settings', 'haproxy_general_cache', 'haproxy_general_defaults',
     'haproxy_general_logging', 'haproxy_general_peers', 'haproxy_general_stats', 'haproxy_general_tuning',
@@ -524,6 +524,10 @@ def run_module():
         elif target == 'postfix_address':
             from ansible_collections.oxlorg.opnsense.plugins.module_utils.main.postfix_address import \
                 Address as Target_Obj
+
+        elif target == 'freeradius_user':
+            from ansible_collections.ansibleguy.opnsense.plugins.module_utils.main.freeradius_user import \
+                User as Target_Obj
 
         elif target == 'hasync_general':
             from ansible_collections.oxlorg.opnsense.plugins.module_utils.main.hasync_general import \

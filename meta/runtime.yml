@@ -87,6 +87,8 @@ action_groups:
     - oxlorg.opnsense.bind_domain
     - oxlorg.opnsense.bind_record
     - oxlorg.opnsense.bind_record_multi
+  freeradius:
+    - ansibleguy.opnsense.freeradius_user
   webproxy:
     - oxlorg.opnsense.webproxy_general
     - oxlorg.opnsense.webproxy_cache
@@ -218,6 +220,7 @@ action_groups:
           - oxlorg.opnsense.postfix
           - oxlorg.opnsense.hasync
           - oxlorg.opnsense.wazuh
+          - oxlorg.opnsense.freeradius
           - oxlorg.opnsense.raw
           - oxlorg.opnsense.access
           - oxlorg.opnsense.dnsmasq

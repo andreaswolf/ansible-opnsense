@@ -24,6 +24,7 @@ except MODULE_EXCEPTIONS:
 
 
 def run_module():
+
     module_args = dict(
         target=dict(
             type='str', required=True, aliases=['tgt', 't'],
@@ -52,6 +53,7 @@ def run_module():
                 'dhcrelay',
                 'dhcp', 'kea',
                 'dnsmasq',
+                'freeradius',
                 'haproxy'
                 'wazuh',
             ],
@@ -59,7 +61,6 @@ def run_module():
         ),
         **OPN_MOD_ARGS,
     )
-
     result = dict(
         changed=False,
     )
