@@ -99,6 +99,7 @@ class Base:
             base_match_fields = False
             base_match_fields_checked = False
             force_details = getattr(self.i, self.ATTR_GET_DETAIL_ALL, False)
+            _translate_fields = getattr(self.i, self.ATTR_TRANSLATE, {})
 
             for base_entry in self.api_search_post({
                 **self.i.call_cnf,
@@ -106,12 +107,16 @@ class Base:
             }):
                 if not force_details and match_fields is not None and not base_match_fields_checked:
                     base_match_fields_checked = True
-                    base_match_fields = all(field in base_entry for field in match_fields)
+                    # match_fields uses module-side names; base_entry uses API names (per FIELDS_TRANSLATE)
+                    base_match_fields = all(
+                        _translate_fields.get(field, field) in base_entry
+                        for field in match_fields
+                    )
 
                 # todo: perform async calls for parallel data fetching
                 detail_entry = {}
                 if force_details or not base_match_fields or \
-                        all(base_entry[field] == self.i.p[field] for field in match_fields):
+                        all(base_entry[_translate_fields.get(field, field)] == self.i.p[field] for field in match_fields):
                     detail_entry = self._search_path_handling(
                         self._api_get({
                             **self.i.call_cnf,
